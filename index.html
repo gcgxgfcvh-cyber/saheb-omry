@@ -180,6 +180,33 @@
       100% { transform: scale(1); }
     }
 
+    /* القلوب الطايرة حول الرسالة */
+    .floating-heart {
+      position: absolute;
+      left: var(--x, 50%);
+      top: var(--y, 50%);
+      pointer-events: none;
+      z-index: 20;
+      color: var(--heart-color, #ff6b8b);
+      filter: drop-shadow(0 2px 8px rgba(255, 107, 139, 0.35));
+      animation: heartBurst var(--dur, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes heartBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% - 18px)) scale(var(--scale, 1)) rotate(var(--rot, 10deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--dy, 95px))) scale(calc(var(--scale, 1) * 0.72)) rotate(var(--rot, 18deg));
+      }
+    }
+
     .hero-art {
       border: 1px solid var(--line);
       background: var(--surface);
@@ -428,6 +455,7 @@
         <span class="tag">ألوان طبيعية • ذكريات لا تشيخ</span>
         <h1>لك يا صاحبي.. حيث لا يبهت الود</h1>
 
+        <!-- الرسالة الأولى محفوظة كما هي -->
         <blockquote class="hero-quote secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <span class="secret-content">«وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف»</span>
         </blockquote>
@@ -464,7 +492,7 @@
       <div class="sec-head">
         <div>
           <h2>جمل عن الصداقة</h2>
-          <p>اضغط على أي رسالة لتسمع نغمتها وتظهر كلماتها</p>
+          <p>اضغط على أي رسالة لتسمع نغمتها، تطلع قلوب، وتظهر كلماتها</p>
         </div>
         <div class="sec-actions">
           <button class="btn-ghost" id="revealAllBtn" type="button">إظهار كل الرسايل</button>
@@ -475,26 +503,26 @@
       <div class="quotes-grid">
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
-            <p>وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف.</p>
-            <span>— فاتحة الكتاب</span>
+            <p>مهما الدنيا لفت بينا، هتفضل أكتر حد فاهمني من غير ما أنطق حرف واحد.</p>
+            <span>— أصل الحكاية</span>
           </div>
         </article>
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
-            <p>العمر يمرّ، والوجوه تتبدّل، وأنت الثابت الذي لا يحتاج شرحًا ولا تبريرًا.</p>
-            <span>— عشرة عمر</span>
+            <p>أحلى حاجة في السكة دي إنك مش مجرد صاحب، إنت أخويا اللي الدنيا كسبتهولي.</p>
+            <span>— ضهري وسندي</span>
           </div>
         </article>
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
-            <p>في زحام الأيام، وجودك يشبه نفسًا عميقًا في مكان ضيّق، وضحكةً تعرف طريقها دون استئذان.</p>
-            <span>— سند</span>
+            <p>في عز الكركبة والزحمة، قعدة معاك وضحكة من قلبك بترجعلي روحي من أول وجديد.</p>
+            <span>— نفس عميق</span>
           </div>
         </article>
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
-            <p>ما أجمل أن يكون لك صديق إذا غبت لم ينسك، وإذا حضرت لم يتكلّف، وإذا تعبت لم يملّ.</p>
-            <span>— وفاء</span>
+            <p>الناس بتتغير مع الوقت، إلا إنت ثابت في مكانه، جدع في وقت الجد وحنين في وقت الوجع.</p>
+            <span>— عشرة ما تتعوضش</span>
           </div>
         </article>
       </div>
@@ -608,10 +636,43 @@
       } catch (_) {}
     }
 
+    // إطلاق قلوب من حول الرسالة
+    const HEART_COLORS = ["#ff6b8b", "#ff8fab", "#f5f5f5", "#ffc2d1", "#e5989b"];
+    function spawnHeartsAround(el, count = 9) {
+      const rect = el.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+        const xPercent = 12 + Math.random() * 76;
+        const yPercent = 25 + Math.random() * 55;
+        const dx = (Math.random() - 0.5) * Math.min(rect.width * 0.65, 130);
+        const dy = 65 + Math.random() * 75;
+        const rot = (Math.random() - 0.5) * 48;
+        const scale = 0.72 + Math.random() * 0.65;
+        const dur = (0.95 + Math.random() * 0.55).toFixed(2) + "s";
+        const color = HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)];
+
+        heart.style.setProperty("--x", `${xPercent}%`);
+        heart.style.setProperty("--y", `${yPercent}%`);
+        heart.style.setProperty("--dx", `${dx.toFixed(0)}px`);
+        heart.style.setProperty("--dy", `${dy.toFixed(0)}px`);
+        heart.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
+        heart.style.setProperty("--scale", scale.toFixed(2));
+        heart.style.setProperty("--dur", dur);
+        heart.style.setProperty("--heart-color", color);
+
+        el.appendChild(heart);
+        setTimeout(() => heart.remove(), 1650);
+      }
+    }
+
     function revealMessage(el) {
       if (!el.classList.contains("revealed")) {
         el.classList.add("revealed", "just-revealed");
         playRevealSound();
+        spawnHeartsAround(el, 10);
         setTimeout(() => el.classList.remove("just-revealed"), 500);
       }
     }
@@ -628,9 +689,12 @@
 
     document.getElementById("revealAllBtn").addEventListener("click", () => {
       playRevealSound();
-      document.querySelectorAll("[data-secret]").forEach((el) => {
-        el.classList.add("revealed", "just-revealed");
-        setTimeout(() => el.classList.remove("just-revealed"), 500);
+      document.querySelectorAll("[data-secret]").forEach((el, idx) => {
+        setTimeout(() => {
+          el.classList.add("revealed", "just-revealed");
+          spawnHeartsAround(el, 8);
+          setTimeout(() => el.classList.remove("just-revealed"), 500);
+        }, idx * 80);
       });
     });
 
