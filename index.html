@@ -256,7 +256,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(100%) contrast(1.12);
       transition: transform 0.35s ease;
     }
 
@@ -295,48 +294,6 @@
       white-space: nowrap;
     }
 
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .video-card {
-      border: 1px solid var(--line);
-      background: var(--card);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .video-box {
-      aspect-ratio: 16 / 10;
-      background: #0e0e0e;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-
-    .video-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.08);
-    }
-
-    .video-error {
-      color: var(--muted);
-      font-size: 0.82rem;
-      padding: 12px;
-      text-align: center;
-      line-height: 1.6;
-    }
-
     .lightbox {
       position: fixed;
       inset: 0;
@@ -352,7 +309,6 @@
     .lightbox img {
       max-width: min(92vw, 820px);
       max-height: 84vh;
-      filter: grayscale(100%) contrast(1.12);
       border: 1px solid var(--line-strong);
       border-radius: 12px;
     }
@@ -393,8 +349,7 @@
       </div>
       <ul class="nav-links">
         <li><a href="#quotes">كلام من القلب</a></li>
-        <li><a href="#photos">12 صورة</a></li>
-        <li><a href="#videos">4 فيديوهات</a></li>
+        <li><a href="#photos">13 صورة</a></li>
       </ul>
     </div>
   </header>
@@ -402,7 +357,7 @@
   <main class="container">
     <section class="hero">
       <div>
-        <span class="tag">أبيض وأسود • ذكريات لا تشيخ</span>
+        <span class="tag">ألوان طبيعية • ذكريات لا تشيخ</span>
         <h1>لك يا صاحبي.. حيث لا يبهت الود</h1>
         <blockquote class="hero-quote">
           «وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف»
@@ -497,22 +452,12 @@
     <section id="photos">
       <div class="sec-head">
         <div>
-          <h2>ألبوم الـ 12 صورة</h2>
+          <h2>ألبوم الـ 13 صورة</h2>
           <p>الصور متثبتة من الكود مباشرة، وتقدر تعدّل تعليق كل صورة وتتحفظ تلقائيًا</p>
         </div>
         <button class="btn-ghost" id="clearPhotosBtn" type="button">إعادة ضبط التعليقات</button>
       </div>
       <div class="photos-grid" id="photosGrid"></div>
-    </section>
-
-    <section id="videos">
-      <div class="sec-head">
-        <div>
-          <h2>ركن الـ 4 فيديوهات</h2>
-          <p>الفيديوهات مؤجلة حاليًا لحد رفعها بحجم أقل من 25MB</p>
-        </div>
-      </div>
-      <div class="videos-grid" id="videosGrid"></div>
     </section>
   </main>
 
@@ -545,14 +490,8 @@
         { src: "p9.jpg", caption: "صورة 9 — يوم لما شربت العصير وقولتلي صور" },
         { src: "p10.png", caption: "صورة 10 — السند" },
         { src: "p11.png", caption: "صورة 11 — الغموض وكده" },
-        { src: "p12.png", caption: "صورة 12 — وسع وسع" }
-      ],
-
-      videos: [
-        { title: "فيديو 1", src: "", type: "video/mp4" },
-        { title: "فيديو 2", src: "", type: "video/mp4" },
-        { title: "فيديو 3", src: "", type: "video/mp4" },
-        { title: "فيديو 4", src: "", type: "video/mp4" }
+        { src: "p12.png", caption: "صورة 12 — وسع وسع" },
+        { src: "p13.jpg", caption: " صورة  —" }
       ]
     };
 
@@ -605,10 +544,12 @@
       bgAudio.currentTime = (seekBar.value / 100) * bgAudio.duration;
     });
 
-    // عرض الـ 12 صورة
+    // عرض الـ 13 صورة
     const photosGrid = document.getElementById('photosGrid');
-    const STORAGE_KEY = 'friendship_captions_abdelrahman_12_v2';
+    const STORAGE_KEY = 'friendship_captions_abdelrahman_13_color_v1';
     const savedCaptions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
 
     MEDIA_CONFIG.photos.forEach((item, idx) => {
       const i = idx + 1;
@@ -638,8 +579,8 @@
       frame.addEventListener('click', () => {
         const img = frame.querySelector('img');
         if (!img) return;
-        document.getElementById('lightboxImg').src = img.src;
-        document.getElementById('lightbox').classList.add('open');
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
       });
 
       inp.addEventListener('input', () => {
@@ -661,46 +602,8 @@
       location.reload();
     });
 
-    const lightbox = document.getElementById('lightbox');
     document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-
-    // عرض الـ 4 فيديوهات مع تشخيص واضح لأي خطأ
-    const videosGrid = document.getElementById('videosGrid');
-    MEDIA_CONFIG.videos.forEach((vid, idx) => {
-      const i = idx + 1;
-      const card = document.createElement('article');
-      card.className = 'video-card';
-      const box = document.createElement('div');
-      box.className = 'video-box';
-
-      if (hasMedia(vid.src)) {
-        const video = document.createElement('video');
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-
-        const source = document.createElement('source');
-        source.src = vid.src;
-        source.type = vid.type || 'video/mp4';
-        video.appendChild(source);
-
-        video.addEventListener('error', () => {
-          box.innerHTML = `<div class="video-error">تعذر تشغيل ${vid.title || 'فيديو #' + i}<br/>تأكد من وجود <strong>${vid.src}</strong> أو تحويله إلى MP4 (H.264)</div>`;
-        }, true);
-
-        box.appendChild(video);
-      } else {
-        box.innerHTML = `<span style="color: var(--muted); font-size: 0.85rem;">${vid.title || 'فيديو #' + i} — مؤجل لحين رفعه</span>`;
-      }
-
-      const label = document.createElement('div');
-      label.style.cssText = 'font-size:0.85rem;color:var(--muted);';
-      label.textContent = vid.title || 'فيديو #' + i;
-
-      card.append(box, label);
-      videosGrid.appendChild(card);
-    });
   </script>
 </body>
 </html>
