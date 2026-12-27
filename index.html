@@ -182,11 +182,11 @@
 
     /* القلوب الطايرة حول الرسالة */
     .floating-heart {
-      position: absolute;
+      position: fixed;
       left: var(--x, 50%);
       top: var(--y, 50%);
       pointer-events: none;
-      z-index: 20;
+      z-index: 1200;
       color: var(--heart-color, #ff6b8b);
       filter: drop-shadow(0 2px 8px rgba(255, 107, 139, 0.35));
       animation: heartBurst var(--dur, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -389,6 +389,63 @@
       white-space: nowrap;
     }
 
+    /* رسالة منبثقة عند الضغط على الصور */
+    .photo-toast-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      place-items: center;
+      z-index: 1100;
+      padding: 20px;
+    }
+
+    .photo-toast-backdrop.open { display: grid; }
+
+    .photo-toast-card {
+      width: min(420px, 92vw);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .photo-toast-heart {
+      color: #ff6b8b;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .photo-toast-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .photo-toast-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .photo-toast-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
     .lightbox {
       position: fixed;
       inset: 0;
@@ -575,6 +632,19 @@
     <div class="signature">من صديقك عبد الرحمن العيسوي</div>
   </footer>
 
+  <!-- رسالة منبثقة عند الضغط على الصور -->
+  <div class="photo-toast-backdrop" id="photoToast" role="dialog" aria-modal="true" aria-labelledby="photoToastText">
+    <div class="photo-toast-card">
+      <div class="photo-toast-heart">♥</div>
+      <div class="photo-toast-text" id="photoToastText">ربنا يخليك ليا يصاحبي</div>
+      <div class="photo-toast-sub" id="photoToastCaption">ذكرى لا تتكرر</div>
+      <div class="photo-toast-actions">
+        <button class="btn" id="openFromToastBtn" type="button">فتح الصورة مكبرة</button>
+        <button class="btn-ghost" id="closeToastBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <button class="btn lightbox-close" id="closeLightbox" type="button">✕</button>
     <img id="lightboxImg" alt="صورة مكبرة" />
@@ -607,7 +677,7 @@
     const PLACEHOLDERS = new Set(["حط الأغنية هنا", "حط الصورة هنا", "حط الفيديو هنا"]);
     const hasMedia = (val) => typeof val === "string" && val.trim() !== "" && !PLACEHOLDERS.has(val.trim());
 
-    // صوت ناعم عند كشف الرسالة (بدون ملفات خارجية)
+    // صوت ناعم عند كشف الرسالة أو الضغط على صورة
     let audioCtx = null;
     function playRevealSound() {
       try {
@@ -617,7 +687,7 @@
         if (audioCtx.state === "suspended") audioCtx.resume();
 
         const now = audioCtx.currentTime;
-        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+        const notes = [523.25, 659.25, 783.99];
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -636,26 +706,23 @@
       } catch (_) {}
     }
 
-    // إطلاق قلوب من حول الرسالة
+    // إطلاق قلوب من نقطة معينة على الشاشة
     const HEART_COLORS = ["#ff6b8b", "#ff8fab", "#f5f5f5", "#ffc2d1", "#e5989b"];
-    function spawnHeartsAround(el, count = 9) {
-      const rect = el.getBoundingClientRect();
+    function spawnHeartsAtPoint(clientX, clientY, count = 9) {
       for (let i = 0; i < count; i++) {
         const heart = document.createElement("span");
         heart.className = "floating-heart";
         heart.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
 
-        const xPercent = 12 + Math.random() * 76;
-        const yPercent = 25 + Math.random() * 55;
-        const dx = (Math.random() - 0.5) * Math.min(rect.width * 0.65, 130);
+        const dx = (Math.random() - 0.5) * 130;
         const dy = 65 + Math.random() * 75;
         const rot = (Math.random() - 0.5) * 48;
         const scale = 0.72 + Math.random() * 0.65;
         const dur = (0.95 + Math.random() * 0.55).toFixed(2) + "s";
         const color = HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)];
 
-        heart.style.setProperty("--x", `${xPercent}%`);
-        heart.style.setProperty("--y", `${yPercent}%`);
+        heart.style.setProperty("--x", `${clientX}px`);
+        heart.style.setProperty("--y", `${clientY}px`);
         heart.style.setProperty("--dx", `${dx.toFixed(0)}px`);
         heart.style.setProperty("--dy", `${dy.toFixed(0)}px`);
         heart.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
@@ -663,8 +730,17 @@
         heart.style.setProperty("--dur", dur);
         heart.style.setProperty("--heart-color", color);
 
-        el.appendChild(heart);
+        document.body.appendChild(heart);
         setTimeout(() => heart.remove(), 1650);
+      }
+    }
+
+    function spawnHeartsAround(el, count = 10) {
+      const rect = el.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const cx = rect.left + rect.width * (0.12 + Math.random() * 0.76);
+        const cy = rect.top + rect.height * (0.25 + Math.random() * 0.55);
+        spawnHeartsAtPoint(cx, cy, 1);
       }
     }
 
@@ -750,12 +826,42 @@
       bgAudio.currentTime = (seekBar.value / 100) * bgAudio.duration;
     });
 
+    // الرسالة المنبثقة للصور + Lightbox
+    const photoToast = document.getElementById('photoToast');
+    const photoToastCaption = document.getElementById('photoToastCaption');
+    const openFromToastBtn = document.getElementById('openFromToastBtn');
+    const closeToastBtn = document.getElementById('closeToastBtn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    let pendingPhotoSrc = '';
+
+    function showPhotoToast(imgSrc, captionText, clickEvent) {
+      pendingPhotoSrc = imgSrc;
+      photoToastCaption.textContent = captionText || 'ذكرى لا تتكرر';
+      photoToast.classList.add('open');
+      playRevealSound();
+      const x = clickEvent?.clientX || window.innerWidth / 2;
+      const y = clickEvent?.clientY || window.innerHeight / 2;
+      spawnHeartsAtPoint(x, y, 10);
+    }
+
+    openFromToastBtn.addEventListener('click', () => {
+      photoToast.classList.remove('open');
+      if (pendingPhotoSrc) {
+        lightboxImg.src = pendingPhotoSrc;
+        lightbox.classList.add('open');
+      }
+    });
+
+    closeToastBtn.addEventListener('click', () => photoToast.classList.remove('open'));
+    photoToast.addEventListener('click', (e) => {
+      if (e.target === photoToast) photoToast.classList.remove('open');
+    });
+
     // عرض الـ 13 صورة
     const photosGrid = document.getElementById('photosGrid');
     const STORAGE_KEY = 'friendship_captions_abdelrahman_13_color_v1';
     const savedCaptions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
 
     MEDIA_CONFIG.photos.forEach((item, idx) => {
       const i = idx + 1;
@@ -782,11 +888,10 @@
       const inp = card.querySelector('input[type="text"]');
       const fileInput = card.querySelector('input[type="file"]');
 
-      frame.addEventListener('click', () => {
+      frame.addEventListener('click', (e) => {
         const img = frame.querySelector('img');
         if (!img) return;
-        lightboxImg.src = img.src;
-        lightbox.classList.add('open');
+        showPhotoToast(img.src, inp.value, e);
       });
 
       inp.addEventListener('input', () => {
