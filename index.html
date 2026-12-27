@@ -528,7 +528,7 @@
             تبديل مؤقت
             <input type="file" id="audioFileInput" accept="audio/*" hidden />
           </label>
-          <audio id="bgAudio" preload="metadata"></audio>
+          <audio id="bgAudio" autoplay loop preload="auto"></audio>
         </div>
       </div>
 
@@ -780,16 +780,46 @@
       });
     });
 
-    // تشغيل الأغنية
+    // تشغيل الأغنية تلقائيًا مع fallback عند أول تفاعل
     const bgAudio = document.getElementById('bgAudio');
     const playAudioBtn = document.getElementById('playAudioBtn');
     const seekBar = document.getElementById('seekBar');
     const songTitle = document.getElementById('songTitle');
     const songTime = document.getElementById('songTime');
     const audioFileInput = document.getElementById('audioFileInput');
+    let userPausedManually = false;
 
     songTitle.textContent = MEDIA_CONFIG.song.title;
-    if (hasMedia(MEDIA_CONFIG.song.src)) bgAudio.src = MEDIA_CONFIG.song.src;
+    if (hasMedia(MEDIA_CONFIG.song.src)) {
+      bgAudio.src = MEDIA_CONFIG.song.src;
+    }
+
+    function tryAutoPlay() {
+      if (!bgAudio.src || userPausedManually) return;
+      bgAudio.play().then(() => {
+        cleanupUnlockListeners();
+      }).catch(() => {});
+    }
+
+    function unlockOnFirstInteraction() {
+      if (userPausedManually || !bgAudio.paused) {
+        cleanupUnlockListeners();
+        return;
+      }
+      tryAutoPlay();
+    }
+
+    function cleanupUnlockListeners() {
+      document.removeEventListener('pointerdown', unlockOnFirstInteraction);
+      document.removeEventListener('keydown', unlockOnFirstInteraction);
+      document.removeEventListener('touchstart', unlockOnFirstInteraction);
+    }
+
+    document.addEventListener('pointerdown', unlockOnFirstInteraction, { passive: true });
+    document.addEventListener('keydown', unlockOnFirstInteraction);
+    document.addEventListener('touchstart', unlockOnFirstInteraction, { passive: true });
+    window.addEventListener('load', tryAutoPlay);
+    bgAudio.addEventListener('canplay', tryAutoPlay, { once: true });
 
     function formatTime(sec) {
       if (!Number.isFinite(sec)) return '00:00';
@@ -801,6 +831,7 @@
     audioFileInput.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      userPausedManually = false;
       bgAudio.src = URL.createObjectURL(file);
       songTitle.textContent = file.name.replace(/\.[^/.]+$/, '');
       bgAudio.play().catch(() => {});
@@ -808,8 +839,13 @@
 
     playAudioBtn.addEventListener('click', () => {
       if (!bgAudio.src) return;
-      if (bgAudio.paused) bgAudio.play().catch(() => {});
-      else bgAudio.pause();
+      if (bgAudio.paused) {
+        userPausedManually = false;
+        bgAudio.play().catch(() => {});
+      } else {
+        userPausedManually = true;
+        bgAudio.pause();
+      }
     });
 
     bgAudio.addEventListener('play', () => { playAudioBtn.textContent = 'إيقاف مؤقت'; });
