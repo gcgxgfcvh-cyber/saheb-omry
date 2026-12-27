@@ -116,7 +116,6 @@
       margin: 20px 0 28px;
     }
 
-    /* نظام الرسائل المخفية */
     .secret-msg {
       position: relative;
       cursor: pointer;
@@ -149,9 +148,7 @@
       transition: opacity 0.3s ease;
     }
 
-    .secret-msg:hover {
-      border-color: var(--line-strong);
-    }
+    .secret-msg:hover { border-color: var(--line-strong); }
 
     .secret-msg.revealed {
       cursor: default;
@@ -170,9 +167,7 @@
       pointer-events: none;
     }
 
-    .secret-msg.just-revealed {
-      animation: msgPop 0.45s ease;
-    }
+    .secret-msg.just-revealed { animation: msgPop 0.45s ease; }
 
     @keyframes msgPop {
       0% { transform: scale(0.98); }
@@ -180,7 +175,6 @@
       100% { transform: scale(1); }
     }
 
-    /* القلوب الطايرة حول الرسالة */
     .floating-heart {
       position: fixed;
       left: var(--x, 50%);
@@ -193,18 +187,9 @@
     }
 
     @keyframes heartBurst {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
-      }
-      20% {
-        opacity: 1;
-        transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% - 18px)) scale(var(--scale, 1)) rotate(var(--rot, 10deg));
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--dy, 95px))) scale(calc(var(--scale, 1) * 0.72)) rotate(var(--rot, 18deg));
-      }
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+      20% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% - 18px)) scale(var(--scale, 1)) rotate(var(--rot, 10deg)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--dy, 95px))) scale(calc(var(--scale, 1) * 0.72)) rotate(var(--rot, 18deg)); }
     }
 
     .hero-art {
@@ -216,13 +201,7 @@
       place-items: center;
     }
 
-    .hero-art svg {
-      width: 100%;
-      max-width: 310px;
-      height: auto;
-      stroke: var(--ink);
-      fill: none;
-    }
+    .hero-art svg { width: 100%; max-width: 310px; height: auto; stroke: var(--ink); fill: none; }
 
     .audio-box {
       margin-top: 26px;
@@ -389,7 +368,6 @@
       white-space: nowrap;
     }
 
-    /* رسالة منبثقة عند الضغط على الصور */
     .photo-toast-backdrop {
       position: fixed;
       inset: 0;
@@ -419,32 +397,10 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .photo-toast-heart {
-      color: #ff6b8b;
-      font-size: 2rem;
-      line-height: 1;
-      margin-bottom: 10px;
-    }
-
-    .photo-toast-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.75rem;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .photo-toast-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 20px;
-    }
-
-    .photo-toast-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .photo-toast-heart { color: #ff6b8b; font-size: 2rem; line-height: 1; margin-bottom: 10px; }
+    .photo-toast-text { font-family: 'Amiri', serif; font-size: 1.75rem; color: var(--ink); margin-bottom: 6px; }
+    .photo-toast-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+    .photo-toast-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
     .lightbox {
       position: fixed;
@@ -467,19 +423,8 @@
 
     .lightbox-close { position: fixed; top: 20px; left: 24px; font-size: 1.4rem; }
 
-    footer {
-      text-align: center;
-      padding: 40px 0 56px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .signature {
-      margin-top: 10px;
-      font-family: 'Amiri', serif;
-      font-size: 1.5rem;
-      color: var(--ink);
-    }
+    footer { text-align: center; padding: 40px 0 56px; color: var(--muted); font-size: 0.95rem; }
+    .signature { margin-top: 10px; font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--ink); }
 
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 36px; }
@@ -512,7 +457,6 @@
         <span class="tag">ألوان طبيعية • ذكريات لا تشيخ</span>
         <h1>لك يا صاحبي.. حيث لا يبهت الود</h1>
 
-        <!-- الرسالة الأولى محفوظة كما هي -->
         <blockquote class="hero-quote secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <span class="secret-content">«وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف»</span>
         </blockquote>
@@ -528,7 +472,7 @@
             تبديل مؤقت
             <input type="file" id="audioFileInput" accept="audio/*" hidden />
           </label>
-          <audio id="bgAudio" autoplay loop preload="auto"></audio>
+          <audio id="bgAudio" autoplay loop muted playsinline preload="auto"></audio>
         </div>
       </div>
 
@@ -560,25 +504,25 @@
       <div class="quotes-grid">
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
-            <p>مهما الدنيا لفت بينا، هتفضل أكتر حد فاهمني      .</p>
+            <p>مهما الدنيا لفت بينا، هتفضل أكتر حد فاهمني.</p>
             <span>— أصل الحكاية</span>
           </div>
         </article>
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
             <p>أحلى حاجة في السكة دي إنك مش مجرد صاحب، إنت أخويا اللي الدنيا كسبتهولي.</p>
-            <span>—ضهر وسند</span>
+            <span>— ضهر وسند</span>
           </div>
         </article>
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
-            <p>في عز الكركبة والزحمة، قعدة معاك وضحكة بتظبط كل حاجه .</p>
+            <p>في عز الكركبة والزحمة، قعدة معاك وضحكة بتظبط كل حاجه.</p>
             <span>— نفسي</span>
           </div>
         </article>
         <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
           <div class="secret-content">
-            <p>الناس بتتغير مع الوقت، إلا إنت ثابت في مكانه، جدع       .</p>
+            <p>الناس بتتغير مع الوقت، إلا إنت ثابت في مكانه، جدع.</p>
             <span>— عشرة ما تتعوضش</span>
           </div>
         </article>
@@ -632,11 +576,10 @@
     <div class="signature">من صاحبك عبد الرحمن العيسوي</div>
   </footer>
 
-  <!-- رسالة منبثقة عند الضغط على الصور -->
   <div class="photo-toast-backdrop" id="photoToast" role="dialog" aria-modal="true" aria-labelledby="photoToastText">
     <div class="photo-toast-card">
       <div class="photo-toast-heart">♥</div>
-      <div class="photo-toast-text" id="photoToastText">عبودة وعبودة</div>
+      <div class="photo-toast-text" id="photoToastText">ربنا يخليك ليا يصاحبي</div>
       <div class="photo-toast-sub" id="photoToastCaption">ذكرى لا تتكرر</div>
       <div class="photo-toast-actions">
         <button class="btn" id="openFromToastBtn" type="button">فتح الصورة مكبرة</button>
@@ -656,7 +599,6 @@
         title: "صاحبي يا صاحبي",
         src: "song1.mp3"
       },
-
       photos: [
         { src: "p1.jpg", caption: "صورة 1 — صاحبي" },
         { src: "p2.jpg", caption: "صورة 2 — وحبيبي" },
@@ -677,7 +619,6 @@
     const PLACEHOLDERS = new Set(["حط الأغنية هنا", "حط الصورة هنا", "حط الفيديو هنا"]);
     const hasMedia = (val) => typeof val === "string" && val.trim() !== "" && !PLACEHOLDERS.has(val.trim());
 
-    // صوت ناعم عند كشف الرسالة أو الضغط على صورة
     let audioCtx = null;
     function playRevealSound() {
       try {
@@ -706,7 +647,6 @@
       } catch (_) {}
     }
 
-    // إطلاق قلوب من نقطة معينة على الشاشة
     const HEART_COLORS = ["#ff6b8b", "#ff8fab", "#f5f5f5", "#ffc2d1", "#e5989b"];
     function spawnHeartsAtPoint(clientX, clientY, count = 9) {
       for (let i = 0; i < count; i++) {
@@ -780,7 +720,6 @@
       });
     });
 
-    // تشغيل الأغنية تلقائيًا مع fallback عند أول تفاعل
     const bgAudio = document.getElementById('bgAudio');
     const playAudioBtn = document.getElementById('playAudioBtn');
     const seekBar = document.getElementById('seekBar');
@@ -790,36 +729,52 @@
     let userPausedManually = false;
 
     songTitle.textContent = MEDIA_CONFIG.song.title;
-    if (hasMedia(MEDIA_CONFIG.song.src)) {
-      bgAudio.src = MEDIA_CONFIG.song.src;
+    if (hasMedia(MEDIA_CONFIG.song.src)) bgAudio.src = MEDIA_CONFIG.song.src;
+
+    function syncAudioButtonState() {
+      if (bgAudio.paused) {
+        playAudioBtn.textContent = 'تشغيل الأغنية';
+      } else if (bgAudio.muted) {
+        playAudioBtn.textContent = 'تفعيل الصوت';
+      } else {
+        playAudioBtn.textContent = 'إيقاف مؤقت';
+      }
     }
 
-    function tryAutoPlay() {
+    function trySilentAutoPlay() {
       if (!bgAudio.src || userPausedManually) return;
+      bgAudio.muted = true;
       bgAudio.play().then(() => {
-        cleanupUnlockListeners();
+        syncAudioButtonState();
+      }).catch(() => {
+        syncAudioButtonState();
+      });
+    }
+
+    function unmuteOnFirstGesture() {
+      if (userPausedManually || !bgAudio.src) return;
+      bgAudio.muted = false;
+      bgAudio.play().then(() => {
+        cleanupGestureListeners();
+        syncAudioButtonState();
       }).catch(() => {});
     }
 
-    function unlockOnFirstInteraction() {
-      if (userPausedManually || !bgAudio.paused) {
-        cleanupUnlockListeners();
-        return;
-      }
-      tryAutoPlay();
+    function cleanupGestureListeners() {
+      document.removeEventListener('pointerdown', unmuteOnFirstGesture);
+      document.removeEventListener('keydown', unmuteOnFirstGesture);
+      document.removeEventListener('touchstart', unmuteOnFirstGesture);
     }
 
-    function cleanupUnlockListeners() {
-      document.removeEventListener('pointerdown', unlockOnFirstInteraction);
-      document.removeEventListener('keydown', unlockOnFirstInteraction);
-      document.removeEventListener('touchstart', unlockOnFirstInteraction);
-    }
+    document.addEventListener('pointerdown', unmuteOnFirstGesture, { passive: true });
+    document.addEventListener('keydown', unmuteOnFirstGesture);
+    document.addEventListener('touchstart', unmuteOnFirstGesture, { passive: true });
+    window.addEventListener('load', trySilentAutoPlay);
+    bgAudio.addEventListener('canplay', trySilentAutoPlay, { once: true });
 
-    document.addEventListener('pointerdown', unlockOnFirstInteraction, { passive: true });
-    document.addEventListener('keydown', unlockOnFirstInteraction);
-    document.addEventListener('touchstart', unlockOnFirstInteraction, { passive: true });
-    window.addEventListener('load', tryAutoPlay);
-    bgAudio.addEventListener('canplay', tryAutoPlay, { once: true });
+    bgAudio.addEventListener('error', () => {
+      songTime.textContent = 'تعذر تحميل song1.mp3 — تأكد من مسار الملف';
+    });
 
     function formatTime(sec) {
       if (!Number.isFinite(sec)) return '00:00';
@@ -832,29 +787,38 @@
       const file = e.target.files?.[0];
       if (!file) return;
       userPausedManually = false;
+      bgAudio.muted = false;
       bgAudio.src = URL.createObjectURL(file);
       songTitle.textContent = file.name.replace(/\.[^/.]+$/, '');
       bgAudio.play().catch(() => {});
     });
 
-    playAudioBtn.addEventListener('click', () => {
+    playAudioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (!bgAudio.src) return;
       if (bgAudio.paused) {
         userPausedManually = false;
+        bgAudio.muted = false;
+        bgAudio.play().catch(() => {});
+      } else if (bgAudio.muted) {
+        bgAudio.muted = false;
         bgAudio.play().catch(() => {});
       } else {
         userPausedManually = true;
         bgAudio.pause();
       }
+      syncAudioButtonState();
     });
 
-    bgAudio.addEventListener('play', () => { playAudioBtn.textContent = 'إيقاف مؤقت'; });
-    bgAudio.addEventListener('pause', () => { playAudioBtn.textContent = 'تشغيل الأغنية'; });
+    bgAudio.addEventListener('play', syncAudioButtonState);
+    bgAudio.addEventListener('pause', syncAudioButtonState);
+    bgAudio.addEventListener('volumechange', syncAudioButtonState);
 
     bgAudio.addEventListener('timeupdate', () => {
       if (!bgAudio.duration) return;
       seekBar.value = (bgAudio.currentTime / bgAudio.duration) * 100;
-      songTime.textContent = `${formatTime(bgAudio.currentTime)} / ${formatTime(bgAudio.duration)}`;
+      const modeTag = bgAudio.muted ? ' (صامت حتى أول لمسة)' : '';
+      songTime.textContent = `${formatTime(bgAudio.currentTime)} / ${formatTime(bgAudio.duration)}${modeTag}`;
     });
 
     seekBar.addEventListener('input', () => {
@@ -862,7 +826,6 @@
       bgAudio.currentTime = (seekBar.value / 100) * bgAudio.duration;
     });
 
-    // الرسالة المنبثقة للصور + Lightbox
     const photoToast = document.getElementById('photoToast');
     const photoToastCaption = document.getElementById('photoToastCaption');
     const openFromToastBtn = document.getElementById('openFromToastBtn');
@@ -894,7 +857,6 @@
       if (e.target === photoToast) photoToast.classList.remove('open');
     });
 
-    // عرض الـ 13 صورة
     const photosGrid = document.getElementById('photosGrid');
     const STORAGE_KEY = 'friendship_captions_abdelrahman_13_color_v1';
     const savedCaptions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
