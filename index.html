@@ -10,13 +10,23 @@
   <style>
     :root {
       --bg: #050505;
-      --surface: #0c0c0c;
-      --card: #121212;
+      --surface: #0e0c0a;
+      --card: #15120f;
       --ink: #e8dcc4;
       --muted: #b8aa90;
+      --warm-glow: rgba(214, 178, 122, 0.14);
       --line: rgba(232, 220, 196, 0.16);
       --line-strong: rgba(232, 220, 196, 0.38);
+
+      /* إعدادات إيديت الصور الافتراضية (عسل دافئ) */
+      --photo-filter: contrast(1.07) saturate(0.88) sepia(0.28) brightness(0.98);
     }
+
+    body[data-edit="amber"] { --photo-filter: contrast(1.07) saturate(0.88) sepia(0.28) brightness(0.98); }
+    body[data-edit="warm"] { --photo-filter: contrast(1.09) saturate(0.84) sepia(0.2) brightness(0.97); }
+    body[data-edit="cinema"] { --photo-filter: contrast(1.18) saturate(0.66) sepia(0.16) brightness(0.93); }
+    body[data-edit="noir"] { --photo-filter: grayscale(1) contrast(1.22) brightness(0.94); }
+    body[data-edit="raw"] { --photo-filter: none; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -28,8 +38,9 @@
       line-height: 1.8;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(232,220,196,0.05), transparent 35%),
-        radial-gradient(circle at 85% 30%, rgba(232,220,196,0.04), transparent 40%);
+        radial-gradient(circle at 15% 10%, var(--warm-glow), transparent 38%),
+        radial-gradient(circle at 85% 32%, rgba(232, 220, 196, 0.06), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(196, 154, 98, 0.06), transparent 48%);
     }
 
     body::before {
@@ -49,8 +60,9 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(5, 5, 5, 0.88);
+      background: rgba(8, 7, 5, 0.88);
       border-bottom: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .nav {
@@ -93,6 +105,7 @@
     .tag {
       display: inline-block;
       border: 1px solid var(--line-strong);
+      background: rgba(214, 178, 122, 0.06);
       padding: 4px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -107,6 +120,7 @@
       font-weight: 700;
       margin-bottom: 16px;
       color: var(--ink);
+      text-shadow: 0 2px 24px rgba(214, 178, 122, 0.14);
     }
 
     .hero-quote {
@@ -143,7 +157,7 @@
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--ink);
-      background: rgba(10, 10, 10, 0.72);
+      background: rgba(12, 10, 8, 0.74);
       backdrop-filter: blur(2px);
       border-radius: inherit;
       letter-spacing: 0.2px;
@@ -155,7 +169,7 @@
     .secret-msg.revealed {
       cursor: default;
       user-select: text;
-      box-shadow: 0 0 0 1px rgba(232, 220, 196, 0.2);
+      box-shadow: 0 0 0 1px rgba(232, 220, 196, 0.22);
     }
 
     .secret-msg.revealed .secret-content {
@@ -184,7 +198,7 @@
       pointer-events: none;
       z-index: 1200;
       color: var(--heart-color, #e8dcc4);
-      filter: drop-shadow(0 2px 8px rgba(232, 220, 196, 0.28));
+      filter: drop-shadow(0 2px 8px rgba(214, 178, 122, 0.35));
       animation: heartBurst var(--dur, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -196,11 +210,12 @@
 
     .hero-art {
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: linear-gradient(160deg, rgba(214, 178, 122, 0.08), var(--surface) 60%);
       border-radius: 20px;
       padding: 24px;
       display: grid;
       place-items: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     .hero-art svg { width: 100%; max-width: 310px; height: auto; stroke: var(--ink); fill: none; }
@@ -208,7 +223,7 @@
     .audio-box {
       margin-top: 26px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: linear-gradient(145deg, rgba(214, 178, 122, 0.06), var(--surface));
       border-radius: 16px;
       padding: 16px 20px;
       display: flex;
@@ -241,9 +256,16 @@
       font-family: inherit;
       font-size: 0.85rem;
       cursor: pointer;
+      transition: 0.2s;
     }
 
-    .btn-ghost:hover { background: rgba(232, 220, 196, 0.08); }
+    .btn-ghost:hover { background: rgba(214, 178, 122, 0.12); }
+    .btn-ghost.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 700;
+    }
 
     .audio-meta { flex: 1; min-width: 200px; }
     .audio-title { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
@@ -275,13 +297,18 @@
 
     .quote-card {
       border: 1px solid var(--line);
-      background: var(--card);
+      background: linear-gradient(165deg, rgba(214, 178, 122, 0.06), var(--card) 55%);
       border-radius: 16px;
       padding: 24px;
-      transition: transform 0.25s, border-color 0.25s;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
 
-    .quote-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+    .quote-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
     .quote-card p { font-family: 'Amiri', serif; font-size: 1.32rem; line-height: 1.75; color: var(--ink); }
     .quote-card span { display: block; margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
 
@@ -294,6 +321,7 @@
 
     .art-tile {
       border: 1px dashed var(--line-strong);
+      background: rgba(214, 178, 122, 0.03);
       border-radius: 14px;
       padding: 16px;
       text-align: center;
@@ -316,11 +344,18 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.3s;
+    }
+
+    .photo-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(214, 178, 122, 0.08);
     }
 
     .photo-frame {
       aspect-ratio: 4 / 5;
-      background: #070707;
+      background: #080705;
       position: relative;
       cursor: pointer;
       display: grid;
@@ -328,14 +363,28 @@
       overflow: hidden;
     }
 
+    /* فينيت دافئ ناعم على حواف الصورة عشان تندمج مع الأسود والبيج */
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 58%, rgba(18, 13, 8, 0.62) 100%);
+    }
+
     .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      object-position: center 20%;
+      filter: var(--photo-filter);
+      transition: transform 0.4s ease, filter 0.35s ease;
     }
 
-    .photo-frame:hover img { transform: scale(1.04); }
+    .photo-frame:hover img {
+      transform: scale(1.045);
+      filter: var(--photo-filter) brightness(1.05);
+    }
 
     .photo-placeholder { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 12px; }
 
@@ -373,7 +422,7 @@
     .photo-toast-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(5px);
       display: none;
       place-items: center;
@@ -385,12 +434,12 @@
 
     .photo-toast-card {
       width: min(420px, 92vw);
-      background: var(--surface);
+      background: linear-gradient(160deg, rgba(214, 178, 122, 0.09), var(--surface) 60%);
       border: 1px solid var(--line-strong);
       border-radius: 20px;
       padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
       animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -421,6 +470,8 @@
       max-height: 84vh;
       border: 1px solid var(--line-strong);
       border-radius: 12px;
+      filter: var(--photo-filter);
+      box-shadow: 0 20px 60px rgba(214, 178, 122, 0.14);
     }
 
     .lightbox-close { position: fixed; top: 20px; left: 24px; font-size: 1.4rem; }
@@ -433,7 +484,7 @@
     }
   </style>
 </head>
-<body>
+<body data-edit="amber">
 
   <header>
     <div class="container nav">
@@ -456,7 +507,7 @@
   <main class="container">
     <section class="hero">
       <div>
-        <span class="tag">ألوان طبيعية • ذكريات لا تشيخ</span>
+        <span class="tag">دفء العشرة • ذكريات لا تشيخ</span>
         <h1>لك يا صاحبي.. حيث لا يبهت الود</h1>
 
         <blockquote class="hero-quote secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
@@ -570,7 +621,14 @@
           <h2>صور من الذكريات</h2>
           <p>مرة واحد صعيدي عمل عملية نجحت، راح عملها تاني</p>
         </div>
-        <button class="btn-ghost" id="clearPhotosBtn" type="button">إعادة ضبط التعليقات</button>
+        <div class="sec-actions">
+          <button class="btn-ghost active" data-edit-btn="amber" type="button">عسل دافئ</button>
+          <button class="btn-ghost" data-edit-btn="warm" type="button">دافئ</button>
+          <button class="btn-ghost" data-edit-btn="cinema" type="button">سينمائي</button>
+          <button class="btn-ghost" data-edit-btn="noir" type="button">أبيض وأسود</button>
+          <button class="btn-ghost" data-edit-btn="raw" type="button">أصلي</button>
+          <button class="btn-ghost" id="clearPhotosBtn" type="button">إعادة ضبط التعليقات</button>
+        </div>
       </div>
       <div class="photos-grid" id="photosGrid"></div>
     </section>
@@ -624,6 +682,15 @@
     const PLACEHOLDERS = new Set(["حط الأغنية هنا", "حط الصورة هنا", "حط الفيديو هنا"]);
     const hasMedia = (val) => typeof val === "string" && val.trim() !== "" && !PLACEHOLDERS.has(val.trim());
 
+    const editButtons = document.querySelectorAll('[data-edit-btn]');
+    editButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-edit-btn');
+        document.body.setAttribute('data-edit', mode);
+        editButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
     let audioCtx = null;
     function playRevealSound() {
       try {
@@ -652,7 +719,7 @@
       } catch (_) {}
     }
 
-    const HEART_COLORS = ["#e8dcc4", "#d8c6a5", "#f2ead9", "#cbb68f", "#bfa77c"];
+    const HEART_COLORS = ["#e8dcc4", "#d6b27a", "#f2ead9", "#c49a62", "#bfa77c"];
     function spawnHeartsAtPoint(clientX, clientY, count = 9) {
       for (let i = 0; i < count; i++) {
         const heart = document.createElement("span");
