@@ -509,7 +509,7 @@
       <div class="sec-head">
         <div>
           <h2>ركن الـ 4 فيديوهات</h2>
-          <p>الفيديوهات متثبتة من الكود مباشرة</p>
+          <p>الفيديوهات مؤجلة حاليًا لحد رفعها بحجم أقل من 25MB</p>
         </div>
       </div>
       <div class="videos-grid" id="videosGrid"></div>
@@ -530,29 +530,29 @@
     const MEDIA_CONFIG = {
       song: {
         title: "صاحبي يا صاحبي",
-        src: "mediaa/song1.mp3"
+        src: "song1.mp3"
       },
 
       photos: [
-        { src: "mediaa/p1.jpg", caption: "صورة 1 — صاحبي" },
-        { src: "mediaa/p2.jpg", caption: "صورة 2 — وحبيبي" },
-        { src: "mediaa/p3.jpg", caption: "صورة 3 — ذكاء اصطناعي بس بس ماشي" },
-        { src: "mediaa/p4.png", caption: "صورة 4 — مشوار عمري" },
-        { src: "mediaa/p5.jpg", caption: "صورة 5 — وقت السهر" },
-        { src: "mediaa/p6.jpg", caption: "صورة 6 — وقت البدل" },
-        { src: "mediaa/p7.jpg", caption: "صورة 7 — صاحبي" },
-        { src: "mediaa/p8.jpg", caption: "صورة 8 — أيام الاستراحة وتالتة ثانوي" },
-        { src: "mediaa/p9.jpg", caption: "صورة 9 — يوم لما شربت العصير وقولتلي صور" },
-        { src: "mediaa/p10.png", caption: "صورة 10 — السند" },
-        { src: "mediaa/p11.png", caption: "صورة 11 — الغموض وكده" },
-        { src: "mediaa/p12.png", caption: "صورة 12 — وسع وسع" }
+        { src: "p1.jpg", caption: "صورة 1 — صاحبي" },
+        { src: "p2.jpg", caption: "صورة 2 — وحبيبي" },
+        { src: "p3.jpg", caption: "صورة 3 — ذكاء اصطناعي بس بس ماشي" },
+        { src: "p4.png", caption: "صورة 4 — مشوار عمري" },
+        { src: "p5.jpg", caption: "صورة 5 — وقت السهر" },
+        { src: "p6.jpg", caption: "صورة 6 — وقت البدل" },
+        { src: "p7.jpg", caption: "صورة 7 — صاحبي" },
+        { src: "p8.jpg", caption: "صورة 8 — أيام الاستراحة وتالتة ثانوي" },
+        { src: "p9.jpg", caption: "صورة 9 — يوم لما شربت العصير وقولتلي صور" },
+        { src: "p10.png", caption: "صورة 10 — السند" },
+        { src: "p11.png", caption: "صورة 11 — الغموض وكده" },
+        { src: "p12.png", caption: "صورة 12 — وسع وسع" }
       ],
 
       videos: [
-        { title: "فيديو 1", src: "mediaa/v1.mp4", type: "video/mp4" },
-        { title: "فيديو 2", src: "mediaa/v2.mp4", type: "video/mp4" },
-        { title: "فيديو 3", src: "mediaa/v3.mp4", type: "video/mp4" },
-        { title: "فيديو 4", src: "mediaa/v4.mp4", type: "video/mp4" }
+        { title: "فيديو 1", src: "", type: "video/mp4" },
+        { title: "فيديو 2", src: "", type: "video/mp4" },
+        { title: "فيديو 3", src: "", type: "video/mp4" },
+        { title: "فيديو 4", src: "", type: "video/mp4" }
       ]
     };
 
@@ -691,7 +691,7 @@
 
         box.appendChild(video);
       } else {
-        box.innerHTML = `<span style="color: var(--muted); font-size: 0.85rem;">${vid.title || 'فيديو #' + i} — حط الفيديو هنا في الكود</span>`;
+        box.innerHTML = `<span style="color: var(--muted); font-size: 0.85rem;">${vid.title || 'فيديو #' + i} — مؤجل لحين رفعه</span>`;
       }
 
       const label = document.createElement('div');
