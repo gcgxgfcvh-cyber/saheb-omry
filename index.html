@@ -116,6 +116,70 @@
       margin: 20px 0 28px;
     }
 
+    /* نظام الرسائل المخفية */
+    .secret-msg {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 12px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.35s;
+    }
+
+    .secret-msg .secret-content {
+      filter: blur(10px);
+      opacity: 0.18;
+      transform: scale(0.985);
+      transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .secret-msg::after {
+      content: "اضغط لقراءة الرسالة";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(20, 20, 20, 0.55);
+      backdrop-filter: blur(2px);
+      border-radius: inherit;
+      letter-spacing: 0.2px;
+      transition: opacity 0.3s ease;
+    }
+
+    .secret-msg:hover {
+      border-color: var(--line-strong);
+    }
+
+    .secret-msg.revealed {
+      cursor: default;
+      user-select: text;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .secret-msg.revealed .secret-content {
+      filter: blur(0);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .secret-msg.revealed::after {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .secret-msg.just-revealed {
+      animation: msgPop 0.45s ease;
+    }
+
+    @keyframes msgPop {
+      0% { transform: scale(0.98); }
+      55% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
     .hero-art {
       border: 1px solid var(--line);
       background: var(--surface);
@@ -171,6 +235,8 @@
       cursor: pointer;
     }
 
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
     .audio-meta { flex: 1; min-width: 200px; }
     .audio-title { font-size: 0.95rem; font-weight: 700; }
     .audio-sub { font-size: 0.8rem; color: var(--muted); }
@@ -187,6 +253,8 @@
       flex-wrap: wrap;
       margin-bottom: 28px;
     }
+
+    .sec-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .sec-head h2 { font-family: 'Amiri', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); }
     .sec-head p { color: var(--muted); font-size: 0.95rem; }
@@ -359,8 +427,9 @@
       <div>
         <span class="tag">ألوان طبيعية • ذكريات لا تشيخ</span>
         <h1>لك يا صاحبي.. حيث لا يبهت الود</h1>
-        <blockquote class="hero-quote">
-          «وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف»
+
+        <blockquote class="hero-quote secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
+          <span class="secret-content">«وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف»</span>
         </blockquote>
 
         <div class="audio-box">
@@ -395,26 +464,38 @@
       <div class="sec-head">
         <div>
           <h2>جمل عن الصداقة</h2>
-          <p>كلمات منتقاة لرفيق الطريق وعشرة العمر</p>
+          <p>اضغط على أي رسالة لتسمع نغمتها وتظهر كلماتها</p>
+        </div>
+        <div class="sec-actions">
+          <button class="btn-ghost" id="revealAllBtn" type="button">إظهار كل الرسايل</button>
+          <button class="btn-ghost" id="hideAllBtn" type="button">إخفاؤها تاني</button>
         </div>
       </div>
 
       <div class="quotes-grid">
-        <article class="quote-card">
-          <p>وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف.</p>
-          <span>— فاتحة الكتاب</span>
+        <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
+          <div class="secret-content">
+            <p>وإن كان في صدف الأزمان خير، فإنك يا صديقي خير ما جاءت به الصدف.</p>
+            <span>— فاتحة الكتاب</span>
+          </div>
         </article>
-        <article class="quote-card">
-          <p>العمر يمرّ، والوجوه تتبدّل، وأنت الثابت الذي لا يحتاج شرحًا ولا تبريرًا.</p>
-          <span>— عشرة عمر</span>
+        <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
+          <div class="secret-content">
+            <p>العمر يمرّ، والوجوه تتبدّل، وأنت الثابت الذي لا يحتاج شرحًا ولا تبريرًا.</p>
+            <span>— عشرة عمر</span>
+          </div>
         </article>
-        <article class="quote-card">
-          <p>في زحام الأيام، وجودك يشبه نفسًا عميقًا في مكان ضيّق، وضحكةً تعرف طريقها دون استئذان.</p>
-          <span>— سند</span>
+        <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
+          <div class="secret-content">
+            <p>في زحام الأيام، وجودك يشبه نفسًا عميقًا في مكان ضيّق، وضحكةً تعرف طريقها دون استئذان.</p>
+            <span>— سند</span>
+          </div>
         </article>
-        <article class="quote-card">
-          <p>ما أجمل أن يكون لك صديق إذا غبت لم ينسك، وإذا حضرت لم يتكلّف، وإذا تعبت لم يملّ.</p>
-          <span>— وفاء</span>
+        <article class="quote-card secret-msg" data-secret role="button" tabindex="0" aria-label="اضغط لإظهار الرسالة">
+          <div class="secret-content">
+            <p>ما أجمل أن يكون لك صديق إذا غبت لم ينسك، وإذا حضرت لم يتكلّف، وإذا تعبت لم يملّ.</p>
+            <span>— وفاء</span>
+          </div>
         </article>
       </div>
 
@@ -491,12 +572,73 @@
         { src: "p10.png", caption: "صورة 10 — السند" },
         { src: "p11.png", caption: "صورة 11 — الغموض وكده" },
         { src: "p12.png", caption: "صورة 12 — وسع وسع" },
-      
+        { src: "p13.jpg", caption: "صورة 13 — صورة زيادة" }
       ]
     };
 
     const PLACEHOLDERS = new Set(["حط الأغنية هنا", "حط الصورة هنا", "حط الفيديو هنا"]);
     const hasMedia = (val) => typeof val === "string" && val.trim() !== "" && !PLACEHOLDERS.has(val.trim());
+
+    // صوت ناعم عند كشف الرسالة (بدون ملفات خارجية)
+    let audioCtx = null;
+    function playRevealSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.28);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.3);
+        });
+      } catch (_) {}
+    }
+
+    function revealMessage(el) {
+      if (!el.classList.contains("revealed")) {
+        el.classList.add("revealed", "just-revealed");
+        playRevealSound();
+        setTimeout(() => el.classList.remove("just-revealed"), 500);
+      }
+    }
+
+    document.querySelectorAll("[data-secret]").forEach((el) => {
+      el.addEventListener("click", () => revealMessage(el));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          revealMessage(el);
+        }
+      });
+    });
+
+    document.getElementById("revealAllBtn").addEventListener("click", () => {
+      playRevealSound();
+      document.querySelectorAll("[data-secret]").forEach((el) => {
+        el.classList.add("revealed", "just-revealed");
+        setTimeout(() => el.classList.remove("just-revealed"), 500);
+      });
+    });
+
+    document.getElementById("hideAllBtn").addEventListener("click", () => {
+      document.querySelectorAll("[data-secret]").forEach((el) => {
+        el.classList.remove("revealed", "just-revealed");
+      });
+    });
 
     // تشغيل الأغنية
     const bgAudio = document.getElementById('bgAudio');
