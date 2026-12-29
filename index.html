@@ -9,23 +9,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050505;
-      --surface: #0e0c0a;
-      --card: #15120f;
-      --ink: #e8dcc4;
-      --muted: #b8aa90;
-      --warm-glow: rgba(214, 178, 122, 0.14);
-      --line: rgba(232, 220, 196, 0.16);
-      --line-strong: rgba(232, 220, 196, 0.38);
+      --bg: #efe5d3;
+      --surface: #f7f1e6;
+      --card: #fbf7ef;
+      --ink: #2c2015;
+      --muted: #6c5a46;
+      --accent: #8c5a2b;
+      --accent-soft: rgba(140, 90, 43, 0.12);
+      --line: rgba(68, 48, 28, 0.22);
+      --line-strong: rgba(68, 48, 28, 0.45);
+      --shadow: 0 12px 28px rgba(44, 32, 21, 0.08);
 
-      /* إعدادات إيديت الصور الافتراضية (عسل دافئ) */
-      --photo-filter: contrast(1.07) saturate(0.88) sepia(0.28) brightness(0.98);
+      /* إعدادات إيديت الصور الافتراضية (ألبوم كلاسيكي دافئ) */
+      --photo-filter: sepia(0.28) contrast(1.04) saturate(0.9) brightness(0.99);
     }
 
-    body[data-edit="amber"] { --photo-filter: contrast(1.07) saturate(0.88) sepia(0.28) brightness(0.98); }
-    body[data-edit="warm"] { --photo-filter: contrast(1.09) saturate(0.84) sepia(0.2) brightness(0.97); }
-    body[data-edit="cinema"] { --photo-filter: contrast(1.18) saturate(0.66) sepia(0.16) brightness(0.93); }
-    body[data-edit="noir"] { --photo-filter: grayscale(1) contrast(1.22) brightness(0.94); }
+    body[data-edit="amber"] { --photo-filter: sepia(0.28) contrast(1.04) saturate(0.9) brightness(0.99); }
+    body[data-edit="warm"] { --photo-filter: sepia(0.18) contrast(1.06) saturate(0.96) brightness(1); }
+    body[data-edit="cinema"] { --photo-filter: contrast(1.14) saturate(0.72) sepia(0.2) brightness(0.95); }
+    body[data-edit="noir"] { --photo-filter: grayscale(1) contrast(1.18) brightness(0.96); }
     body[data-edit="raw"] { --photo-filter: none; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,12 +37,18 @@
       background: var(--bg);
       color: var(--ink);
       font-family: 'Cairo', sans-serif;
-      line-height: 1.8;
+      line-height: 1.85;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 10%, var(--warm-glow), transparent 38%),
-        radial-gradient(circle at 85% 32%, rgba(232, 220, 196, 0.06), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(196, 154, 98, 0.06), transparent 48%);
+        radial-gradient(circle at 12% 8%, rgba(140, 90, 43, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 28%, rgba(92, 64, 36, 0.08), transparent 40%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(44, 32, 21, 0.015) 0px,
+          rgba(44, 32, 21, 0.015) 1px,
+          transparent 1px,
+          transparent 6px
+        );
     }
 
     body::before {
@@ -48,7 +56,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.04;
+      opacity: 0.045;
       z-index: 999;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
@@ -59,10 +67,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(12px);
-      background: rgba(8, 7, 5, 0.88);
+      backdrop-filter: blur(10px);
+      background: rgba(244, 236, 222, 0.92);
       border-bottom: 1px solid var(--line);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 20px rgba(44, 32, 21, 0.06);
     }
 
     .nav {
@@ -79,8 +87,19 @@
       align-items: center;
       gap: 10px;
       font-family: 'Amiri', serif;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
+      font-weight: 700;
       color: var(--ink);
+    }
+
+    .brand-badge {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
     }
 
     .nav-links {
@@ -90,11 +109,16 @@
       font-size: 0.92rem;
     }
 
-    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.25s; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.25s;
+      position: relative;
+    }
     .nav-links a:hover { color: var(--ink); }
 
     .hero {
-      padding: 64px 0 44px;
+      padding: 58px 0 46px;
       border-bottom: 1px solid var(--line);
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -103,33 +127,36 @@
     }
 
     .tag {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       border: 1px solid var(--line-strong);
-      background: rgba(214, 178, 122, 0.06);
-      padding: 4px 14px;
+      background: var(--surface);
+      padding: 4px 16px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
       margin-bottom: 18px;
     }
 
     h1 {
       font-family: 'Amiri', serif;
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
       line-height: 1.25;
       font-weight: 700;
       margin-bottom: 16px;
       color: var(--ink);
-      text-shadow: 0 2px 24px rgba(214, 178, 122, 0.14);
     }
 
     .hero-quote {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      font-size: clamp(1.25rem, 2.4vw, 1.72rem);
       color: var(--ink);
-      border-right: 3px solid var(--ink);
-      padding-right: 18px;
-      margin: 20px 0 28px;
+      border-right: 3px solid var(--accent);
+      background: rgba(251, 247, 239, 0.72);
+      padding: 12px 18px;
+      margin: 20px 0 26px;
     }
 
     .secret-msg {
@@ -141,8 +168,8 @@
     }
 
     .secret-msg .secret-content {
-      filter: blur(10px);
-      opacity: 0.18;
+      filter: blur(9px);
+      opacity: 0.2;
       transform: scale(0.985);
       transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
     }
@@ -157,7 +184,7 @@
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--ink);
-      background: rgba(12, 10, 8, 0.74);
+      background: rgba(244, 236, 222, 0.84);
       backdrop-filter: blur(2px);
       border-radius: inherit;
       letter-spacing: 0.2px;
@@ -169,7 +196,7 @@
     .secret-msg.revealed {
       cursor: default;
       user-select: text;
-      box-shadow: 0 0 0 1px rgba(232, 220, 196, 0.22);
+      box-shadow: 0 0 0 1px var(--line-strong);
     }
 
     .secret-msg.revealed .secret-content {
@@ -197,8 +224,8 @@
       top: var(--y, 50%);
       pointer-events: none;
       z-index: 1200;
-      color: var(--heart-color, #e8dcc4);
-      filter: drop-shadow(0 2px 8px rgba(214, 178, 122, 0.35));
+      color: var(--heart-color, #8c5a2b);
+      filter: drop-shadow(0 2px 6px rgba(44, 32, 21, 0.22));
       animation: heartBurst var(--dur, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -209,32 +236,43 @@
     }
 
     .hero-art {
-      border: 1px solid var(--line);
-      background: linear-gradient(160deg, rgba(214, 178, 122, 0.08), var(--surface) 60%);
-      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      border-radius: 18px;
       padding: 24px;
       display: grid;
       place-items: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow);
+      position: relative;
     }
 
-    .hero-art svg { width: 100%; max-width: 310px; height: auto; stroke: var(--ink); fill: none; }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .hero-art svg { width: 100%; max-width: 300px; height: auto; stroke: var(--ink); fill: none; }
 
     .audio-box {
-      margin-top: 26px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(214, 178, 122, 0.06), var(--surface));
-      border-radius: 16px;
+      margin-top: 24px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      border-radius: 14px;
       padding: 16px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
+      box-shadow: var(--shadow);
     }
 
     .btn {
       background: var(--ink);
-      color: var(--bg);
+      color: var(--surface);
       border: 1px solid var(--ink);
       padding: 9px 18px;
       border-radius: 10px;
@@ -245,10 +283,10 @@
       transition: 0.2s;
     }
 
-    .btn:hover { background: transparent; color: var(--ink); }
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: #fffaf0; }
 
     .btn-ghost {
-      background: transparent;
+      background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line-strong);
       padding: 8px 14px;
@@ -259,10 +297,10 @@
       transition: 0.2s;
     }
 
-    .btn-ghost:hover { background: rgba(214, 178, 122, 0.12); }
+    .btn-ghost:hover { background: var(--accent-soft); }
     .btn-ghost.active {
       background: var(--ink);
-      color: var(--bg);
+      color: var(--surface);
       border-color: var(--ink);
       font-weight: 700;
     }
@@ -271,9 +309,9 @@
     .audio-title { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
     .audio-sub { font-size: 0.8rem; color: var(--muted); }
 
-    input[type="range"] { width: 150px; accent-color: var(--ink); cursor: pointer; }
+    input[type="range"] { width: 150px; accent-color: var(--accent); cursor: pointer; }
 
-    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    section { padding: 62px 0; border-bottom: 1px solid var(--line); }
 
     .sec-head {
       display: flex;
@@ -286,7 +324,22 @@
 
     .sec-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .sec-head h2 { font-family: 'Amiri', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--ink); }
+    .sec-head h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      color: var(--ink);
+      position: relative;
+    }
+
+    .sec-head h2::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 2px;
+      background: var(--accent);
+      margin-top: 4px;
+    }
+
     .sec-head p { color: var(--muted); font-size: 0.95rem; }
 
     .quotes-grid {
@@ -296,21 +349,33 @@
     }
 
     .quote-card {
-      border: 1px solid var(--line);
-      background: linear-gradient(165deg, rgba(214, 178, 122, 0.06), var(--card) 55%);
-      border-radius: 16px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      border-radius: 14px;
       padding: 24px;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, border-color 0.25s;
+      position: relative;
+    }
+
+    .quote-card::before {
+      content: "❝";
+      position: absolute;
+      top: 8px;
+      left: 14px;
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: rgba(140, 90, 43, 0.22);
+      line-height: 1;
     }
 
     .quote-card:hover {
       transform: translateY(-4px);
-      border-color: var(--line-strong);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      border-color: var(--accent);
     }
 
-    .quote-card p { font-family: 'Amiri', serif; font-size: 1.32rem; line-height: 1.75; color: var(--ink); }
-    .quote-card span { display: block; margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
+    .quote-card p { font-family: 'Amiri', serif; font-size: 1.32rem; line-height: 1.78; color: var(--ink); }
+    .quote-card span { display: block; margin-top: 12px; color: var(--accent); font-size: 0.84rem; font-weight: 600; }
 
     .art-strip {
       display: grid;
@@ -321,41 +386,43 @@
 
     .art-tile {
       border: 1px dashed var(--line-strong);
-      background: rgba(214, 178, 122, 0.03);
+      background: var(--surface);
       border-radius: 14px;
       padding: 16px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
     }
 
-    .art-tile svg { width: 64px; height: 64px; stroke: var(--ink); fill: none; margin-bottom: 6px; }
+    .art-tile svg { width: 64px; height: 64px; stroke: var(--accent); fill: none; margin-bottom: 6px; }
 
     .photos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 18px;
     }
 
     .photo-card {
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       background: var(--card);
-      border-radius: 14px;
+      border-radius: 12px;
+      padding: 8px 8px 0;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.3s;
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s, transform 0.25s;
     }
 
     .photo-card:hover {
-      border-color: var(--line-strong);
+      border-color: var(--accent);
       transform: translateY(-3px);
-      box-shadow: 0 14px 32px rgba(214, 178, 122, 0.08);
     }
 
     .photo-frame {
       aspect-ratio: 4 / 5;
-      background: #080705;
+      background: #e3d6c1;
+      border-radius: 8px;
       position: relative;
       cursor: pointer;
       display: grid;
@@ -363,13 +430,12 @@
       overflow: hidden;
     }
 
-    /* فينيت دافئ ناعم على حواف الصورة عشان تندمج مع الأسود والبيج */
     .photo-frame::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at center, transparent 58%, rgba(18, 13, 8, 0.62) 100%);
+      background: radial-gradient(circle at center, transparent 62%, rgba(44, 32, 21, 0.28) 100%);
     }
 
     .photo-frame img {
@@ -383,18 +449,17 @@
 
     .photo-frame:hover img {
       transform: scale(1.045);
-      filter: var(--photo-filter) brightness(1.05);
+      filter: var(--photo-filter) brightness(1.04);
     }
 
     .photo-placeholder { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 12px; }
 
     .photo-foot {
-      padding: 10px 12px;
+      padding: 10px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      border-top: 1px solid var(--line);
       font-size: 0.82rem;
     }
 
@@ -409,7 +474,7 @@
     }
 
     .mini-btn {
-      background: transparent;
+      background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line-strong);
       border-radius: 7px;
@@ -419,10 +484,83 @@
       white-space: nowrap;
     }
 
+    /* قسم الفيديو الكلاسيكي في النهاية */
+    .video-section {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .video-card {
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      border: 2px dashed var(--line-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      background: #1a140f;
+    }
+
+    .video-stage.has-video {
+      border-style: solid;
+    }
+
+    .video-stage.has-video video {
+      display: block;
+    }
+
+    .video-stage.has-video .video-placeholder {
+      display: none;
+    }
+
+    .video-placeholder {
+      text-align: center;
+      padding: 24px;
+      color: var(--ink);
+    }
+
+    .video-placeholder-label {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .video-placeholder-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .video-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .photo-toast-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(34, 24, 15, 0.72);
       backdrop-filter: blur(5px);
       display: none;
       place-items: center;
@@ -434,12 +572,12 @@
 
     .photo-toast-card {
       width: min(420px, 92vw);
-      background: linear-gradient(160deg, rgba(214, 178, 122, 0.09), var(--surface) 60%);
+      background: var(--card);
       border: 1px solid var(--line-strong);
       border-radius: 20px;
       padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -448,7 +586,7 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .photo-toast-heart { color: var(--ink); font-size: 2rem; line-height: 1; margin-bottom: 10px; }
+    .photo-toast-heart { color: var(--accent); font-size: 2rem; line-height: 1; margin-bottom: 10px; }
     .photo-toast-text { font-family: 'Amiri', serif; font-size: 1.75rem; color: var(--ink); margin-bottom: 6px; }
     .photo-toast-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
     .photo-toast-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -456,7 +594,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.95);
+      background: rgba(24, 17, 11, 0.92);
       display: none;
       place-items: center;
       z-index: 1000;
@@ -468,16 +606,16 @@
     .lightbox img {
       max-width: min(92vw, 820px);
       max-height: 84vh;
-      border: 1px solid var(--line-strong);
+      border: 6px solid var(--card);
       border-radius: 12px;
       filter: var(--photo-filter);
-      box-shadow: 0 20px 60px rgba(214, 178, 122, 0.14);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     }
 
     .lightbox-close { position: fixed; top: 20px; left: 24px; font-size: 1.4rem; }
 
-    footer { text-align: center; padding: 40px 0 56px; color: var(--muted); font-size: 0.95rem; }
-    .signature { margin-top: 10px; font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--ink); }
+    footer { text-align: center; padding: 42px 0 58px; color: var(--muted); font-size: 0.95rem; }
+    .signature { margin-top: 10px; font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--ink); }
 
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 36px; }
@@ -489,17 +627,19 @@
   <header>
     <div class="container nav">
       <div class="brand">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="8.5" cy="8" r="3"/>
           <circle cx="15.5" cy="9" r="2.6"/>
           <path d="M3 20c0-3.2 2.5-5.5 5.6-5.5S14 16.8 14 20"/>
           <path d="M13.5 20c.3-2.5 2.1-4.3 4.5-4.3 2 0 3.5 1.3 4 4.3"/>
         </svg>
         <span>عشرة عمر</span>
+        <span class="brand-badge">ألبوم الصداقة</span>
       </div>
       <ul class="nav-links">
         <li><a href="#quotes">كلام من القلب</a></li>
         <li><a href="#photos">صور من الذكريات</a></li>
+        <li><a href="#video-section">فيديو النهاية</a></li>
       </ul>
     </div>
   </header>
@@ -632,6 +772,36 @@
       </div>
       <div class="photos-grid" id="photosGrid"></div>
     </section>
+
+    <section id="video-section" class="video-section">
+      <div class="sec-head">
+        <div>
+          <h2>ختام الذكريات</h2>
+          <p>مساحة مخصصة لفيديو الصداقة في نهاية الأرشيف</p>
+        </div>
+        <div class="sec-actions">
+          <label class="btn-ghost">
+            اختيار فيديو
+            <input type="file" id="videoFileInput" accept="video/*" hidden />
+          </label>
+          <button class="btn-ghost" id="clearVideoBtn" type="button">إزالة الفيديو</button>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-stage" id="videoStage">
+          <video id="memoryVideo" controls playsinline preload="metadata"></video>
+          <div class="video-placeholder">
+            <div class="video-placeholder-label">ضع الفيديو</div>
+            <div class="video-placeholder-sub">اضغط «اختيار فيديو» أو ضع رابط الفيديو داخل MEDIA_CONFIG.video.src</div>
+          </div>
+        </div>
+        <div class="video-controls">
+          <span class="audio-sub" id="videoStatus">في انتظار الفيديو</span>
+          <span class="audio-sub">يدعم MP4 / WebM / MOV</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -661,6 +831,9 @@
       song: {
         title: "صاحبي يا صاحبي",
         src: "song1.mp3"
+      },
+      video: {
+        src: ""
       },
       photos: [
         { src: "p1.jpg", caption: "صورة 1 — صاحبي" },
@@ -719,7 +892,7 @@
       } catch (_) {}
     }
 
-    const HEART_COLORS = ["#e8dcc4", "#d6b27a", "#f2ead9", "#c49a62", "#bfa77c"];
+    const HEART_COLORS = ["#8c5a2b", "#6c4320", "#a6703d", "#5b3b24", "#b88958"];
     function spawnHeartsAtPoint(clientX, clientY, count = 9) {
       for (let i = 0; i < count; i++) {
         const heart = document.createElement("span");
@@ -981,6 +1154,39 @@
     document.getElementById('clearPhotosBtn').addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
       location.reload();
+    });
+
+    const videoStage = document.getElementById('videoStage');
+    const memoryVideo = document.getElementById('memoryVideo');
+    const videoFileInput = document.getElementById('videoFileInput');
+    const clearVideoBtn = document.getElementById('clearVideoBtn');
+    const videoStatus = document.getElementById('videoStatus');
+
+    function setVideoSource(src, label) {
+      if (hasMedia(src)) {
+        memoryVideo.src = src;
+        videoStage.classList.add('has-video');
+        videoStatus.textContent = label || 'الفيديو جاهز للتشغيل';
+      } else {
+        memoryVideo.pause();
+        memoryVideo.removeAttribute('src');
+        memoryVideo.load();
+        videoStage.classList.remove('has-video');
+        videoStatus.textContent = 'في انتظار الفيديو';
+      }
+    }
+
+    setVideoSource(MEDIA_CONFIG.video.src, 'فيديو من الإعدادات');
+
+    videoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      setVideoSource(URL.createObjectURL(file), `تم تحميل: ${file.name}`);
+    });
+
+    clearVideoBtn.addEventListener('click', () => {
+      videoFileInput.value = '';
+      setVideoSource('');
     });
 
     document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
